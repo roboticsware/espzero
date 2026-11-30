@@ -906,6 +906,10 @@ class InputDevice:
     def value(self): return self._read()
 
 
+def _run_scheduled_cb(cb):
+    cb()
+
+
 class DigitalInputDevice(InputDevice, PinMixin):
     def __init__(self, pin, pull_up=False, active_state=None, bounce_time=None):
         super().__init__(active_state)
@@ -945,10 +949,11 @@ class DigitalInputDevice(InputDevice, PinMixin):
                     cb = self._when_deactivated
                 if cb is not None:
                     try:
-                        schedule(lambda c: c(), cb)
+                        schedule(_run_scheduled_cb, cb)
                     except RuntimeError:
-                        raise EventFailedScheduleQueueFull(
-                            "{} callback not scheduled: queue full".format(str(self)))
+                        # ESP32 Pin.irq is a soft-IRQ, so direct fallback is safe
+                        # when micropython.schedule() queue is full.
+                        cb()
             else:
                 self._state = new_state
 
