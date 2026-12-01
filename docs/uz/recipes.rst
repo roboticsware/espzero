@@ -524,9 +524,9 @@ ESP32-S3 WROOM CAM kabi kamerali platalarda kompyuter yoki AI serversiz mustaqil
     Kamera va vizual funksiyalardan foydalanish uchun platangizga (ESP32-S3 WROOM CAM) **Kamera drayveri bilan yig'ilgan MicroPython proshivkasi (Camera-enabled Firmware)** o'rnatilgan bo'lishi kerak.
 
 .. note::
-    **Mu Muharririda o'rnatilgan proshivka qilish yo'riqnomasi (Onlayn / Oflayn qo'llab-quvvatlanadi)**:
+    **Mu editorida o'rnatilgan proshivka qilish yo'riqnomasi (Onlayn / Oflayn qo'llab-quvvatlanadi)**:
 
-    Qo'shimcha murakkab dasturlarni (masalan, esptool) o'rnatish shart emas. Mu muharririning pastki o'ng burchagidagi **Sozlamalar (tishli g'ildirak)** bo'limida quyidagi ikki usuldan biri orqali kamerani qo'llab-quvvatlovchi proshivkani plataga osongina o'rnatishingiz mumkin:
+    Qo'shimcha murakkab dasturlarni (masalan, esptool) o'rnatish shart emas. Mu editorining pastki o'ng burchagidagi **Sozlamalar (tishli g'ildirak)** bo'limida quyidagi ikki usuldan biri orqali kamerani qo'llab-quvvatlovchi proshivkani plataga osongina o'rnatishingiz mumkin:
 
     * **Onlayn proshivka qilish ([ESP Online Flasher] bo'limi)**:
       Kompyuteringiz internetga ulangan bo'lsa, proshivka faylini oldindan yuklab olish shart emas.
@@ -580,13 +580,13 @@ AI vizualizatsiyasi (AI vision)
 -------------------------------
 
 ESP32-S3 kamerasini kompyuter ko'magidagi AI (MediaPipe, YOLOv8) va mustaqil qurilmadagi TinyML modellari bilan birlashtirish misollari. (Yuqoridagi **Kamera (Camera)** bo'limida ko'rsatilgan kamera proshivkasi o'rnatilgan bo'lishi kerak.)
-PC ko'magidagi AI (MediaPipe bilan — Faqat Mu Muharriri)
+PC ko'magidagi AI (MediaPipe bilan — Faqat Mu editori)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. note::
-    **Faqat Mu Muharriri serial protokoli**: ``vision.start_stream_to_pc()`` USB serial orqali Mu muharririning ichki Kamera/MediaPipe ko'ruvchisi bilan bevosita ishlaydi. VS Code, Thonny kabi boshqa muharrirlarda quyidagi **Wi-Fi orqali video uzatish (``vision.start_wifi_stream()``)** usulidan foydalaning.
+    **Faqat Mu editori serial protokoli**: ``vision.start_stream_to_pc()`` USB serial orqali Mu editorining ichki Kamera/MediaPipe ko'ruvchisi bilan bevosita ishlaydi. VS Code, Thonny kabi boshqa muharrirlarda quyidagi **Wi-Fi orqali video uzatish (``vision.start_wifi_stream()``)** usulidan foydalaning.
 
-Kamera tasvirlarini kompyuterga (Mu Muharriri) uzatadi va u real vaqt rejimida qo'llarni, yuzlarni va h.k.larni kuzatish uchun Google MediaPipe kutubxonasidan foydalanadi. Aniqlangan koordinatalar apparat boshqaruvi uchun ESP32 ga qaytarib yuboriladi.
+Kamera tasvirlarini kompyuterga (Mu editori) uzatadi va u real vaqt rejimida qo'llarni, yuzlarni va h.k.larni kuzatish uchun Google MediaPipe kutubxonasidan foydalanadi. Aniqlangan koordinatalar apparat boshqaruvi uchun ESP32 ga qaytarib yuboriladi.
 
 .. code-block:: python
 
@@ -622,17 +622,17 @@ Biroq, ESP32 va kompyuter o'rtasida **Wi-Fi** orqali vazifalarni taqsimlash orqa
       ▲
       │  (Wi-Fi tarmog'i: Real vaqtda video uzatish & Haydash buyruqlari)
       ▼
-    [ Kompyuter / Mu Muharriri - Python 3 rejimi ] (Miya roli)
+    [ Kompyuter / Mu editori - Python 3 rejimi ] (Miya roli)
       - Wi-Fi video oqimini qabul qiladi va kompyuterning yuqori quvvatli CPU/GPU sida YOLOv8 ni ishlatadi
       - Odam/to'siq aniqlanganda darhol 'STOP', yo'l ochiq bo'lsa 'GO' buyrug'ini yuboradi
 
-**Bosqichma-bosqich Amaliy Qo'llanma (Mu Muharriri / Standart Python IDElar)**:
+**Bosqichma-bosqich Amaliy Qo'llanma (Mu editori / Standart Python IDElar)**:
 
 1. **Kompyuterda YOLO muhitini tayyorlash**:
    Kompyuteringizda YOLOv8 ni ishga tushirish uchun paketlarni tayyorlang.
 
-   * **A usuli (Mu muharriri muhitida)**:
-     Mu muharririda ``opencv-python`` va ``requests`` paketlari allaqachon mavjud. Faqatgina **Sozlamalar (tishli g'ildirak) → [Third-party Packages]** bo'limiga o'tib, ``ultralytics`` deb yozing va [OK] bosing.
+   * **A usuli (Mu editori muhitida)**:
+     Mu editorida ``opencv-python`` va ``requests`` paketlari allaqachon mavjud. Faqatgina **Sozlamalar (tishli g'ildirak) → [Third-party Packages]** bo'limiga o'tib, ``ultralytics`` deb yozing va [OK] bosing.
 
    * **B usuli (VS Code va boshqa tashqi muharrirlarda)**:
      Mu dan tashqari standart Python muhitida ishlatayotgan bo'lsangiz, CMD yoki PowerShell da quyidagi buyruqni bajaring:
@@ -649,7 +649,7 @@ Biroq, ESP32 va kompyuter o'rtasida **Wi-Fi** orqali vazifalarni taqsimlash orqa
       :start-at: from espzero import
 
 3. **2-bosqich: Kompyuter AI Avtonom Boshqaruvchisini ishga tushirish (Mu [Python 3 rejimi] yoki standart Python)**:
-   Mu muharririda **Python 3 rejimi**\ da ishga tushiring, yoki VS Code / terminalda ``yolo_drive.py`` fayliga saqlab ``python yolo_drive.py`` buyrug'i bilan bajaring (avval ``STREAM_URL`` va ``CMD_URL`` ga ESP32 IP manzilini kiriting).
+   Mu editorida **Python 3 rejimi**\ da ishga tushiring, yoki VS Code / terminalda ``yolo_drive.py`` fayliga saqlab ``python yolo_drive.py`` buyrug'i bilan bajaring (avval ``STREAM_URL`` va ``CMD_URL`` ga ESP32 IP manzilini kiriting).
    Kompyuteringizda real vaqtda aniqlangan obyektlar ramka bilan ko'rsatilgan video oyna ochiladi va robot mashina avtonom harakatni boshlaydi.
 
    .. literalinclude:: examples/vision_yolo_car_pc.py
@@ -660,7 +660,7 @@ Biroq, ESP32 va kompyuter o'rtasida **Wi-Fi** orqali vazifalarni taqsimlash orqa
 
     * **Kompyutersiz batareyada to'liq simsiz ishlash (main.py sifatida saqlash)**:
       Aqlli mashina, robot yoki kuzatuv kamerasi loyihasini yakunlab, kompyutersiz mustaqil ishlatish uchun kodni ESP32 xotirasiga ``main.py`` nomi bilan saqlang. Shundan so'ng, USB kabelni uzib, faqat batareya ulashingiz kifoya: plata yoqilishi bilanoq avtomatik Wi-Fi ga ulanadi va video uzatish serverini ishga tushiradi.
-      Kompyuter yoki smartfoningizdan Mu muharriri kamera oynasidagi Wi-Fi maydoniga (``http://192.168.x.x:8080/``) yoki brauzerga plata IP manzilini kiritib, jonli efirni ko'rishingiz va robotni simsiz boshqarishingiz mumkin.
+      Kompyuter yoki smartfoningizdan Mu editori kamera oynasidagi Wi-Fi maydoniga (``http://192.168.x.x:8080/``) yoki brauzerga plata IP manzilini kiritib, jonli efirni ko'rishingiz va robotni simsiz boshqarishingiz mumkin.
 
     * **Wi-Fi router bo'lmagan ochiq havoda yoki sinfda Hotspot (AP rejimi) orqali ishlash**:
       Atrofda Wi-Fi router bo'lmasa ham muammo yo'q! ESP32 ning o'zini simsiz Wi-Fi nuqtasi (Access Point) sifatida yoqib, tashqi internetsiz smartfon yoki noutbuk bilan to'g'ridan-to'g'ri 1:1 bog'lanish mumkin:
@@ -721,7 +721,7 @@ Bu usul simlarni ulashni minimal darajaga tushiradi va shovqinli xonalarda ham a
       🗣️ "Oldinga!" / "To'xta!" / "Aylan!"
       │
       ▼ (Kompyuter / Noutbuk ichki mikrofonida yozib olinadi)
-    [ Mu Muharriri (Kompyuter) - Python 3 Rejimi ] (Quloq va Aql)
+    [ Mu editori (Kompyuter) - Python 3 Rejimi ] (Quloq va Aql)
       - Kompyuter mikrofonidan ovoz oladi va ichki SpeechRecognition yordamida tahlil qiladi
       - Wi-Fi HTTP so'rovi orqali buyruqlarni yuboradi:
         requests.get("http://<ESP32_IP>:8080/ai?action=GO")
@@ -732,13 +732,13 @@ Bu usul simlarni ulashni minimal darajaga tushiradi va shovqinli xonalarda ham a
       - Qabul qilingan action ("GO") buyrug'ini darhol bajaradi
       - Motorlarni harakatga keltiradi va platadagi LED orqali holatni bildiradi
 
-**Bosqichma-bosqich qo'llanma (Mu Muharriri / Standart Python IDElar)**:
+**Bosqichma-bosqich qo'llanma (Mu editori / Standart Python IDElar)**:
 
 1. **Kompyuterda ovoz tanish muhitini tayyorlash**:
    Ovozni aniqlash va ESP32 ga buyruq yuborish muhitini tayyorlang.
 
-   * **A usuli (Mu muharriri muhitida)**:
-     Mu muharririda ``SpeechRecognition`` va ``requests`` paketlari allaqachon mavjud, shu sababli **hech qanday qo'shimcha o'rnatishlarsiz to'g'ridan-to'g'ri ishga tushirish mumkin**.
+   * **A usuli (Mu editori muhitida)**:
+     Mu editorida ``SpeechRecognition`` va ``requests`` paketlari allaqachon mavjud, shu sababli **hech qanday qo'shimcha o'rnatishlarsiz to'g'ridan-to'g'ri ishga tushirish mumkin**.
 
    * **B usuli (VS Code va boshqa tashqi muharrirlarda)**:
      Standart Python muhitida ishlatayotgan bo'lsangiz, CMD yoki PowerShell da quyidagi buyruqni bajaring:
@@ -773,7 +773,7 @@ Kompyuterda (Python 3 rejimida) Whisper, SpeechRecognition yoki Edge Impulse mod
       ▲
       │  (Wi-Fi tarmog'i: Real vaqtda audio strim va buyruqlar almashinuvi)
       ▼
-    [ Kompyuter Mu Muharriri - Python 3 Rejimi ] (Ovozli AI Aqli)
+    [ Kompyuter Mu editori - Python 3 Rejimi ] (Ovozli AI Aqli)
       - http://<ESP32_IP>:8081/ manzilidan audio o'qib ovozli buyruqlarni taniydi
       - Aniqlangan buyruqlarni http://<ESP32_IP>:8081/ai?action=GO ga yuboradi
 
