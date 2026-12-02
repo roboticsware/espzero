@@ -516,7 +516,7 @@ Faqat GPIO pinlari yordamida LiquidCrystal displeylarida (LCD) belgilarni chop e
 Kamera (Camera)
 ---------------
 
-ESP32-S3 WROOM CAM kabi kamerali platalarda kompyuter yoki AI serversiz mustaqil ravishda suratga olish va flash xotiraga saqlash misollari.
+ESP32-S3 WROOM CAM kabi kamerali platalarda kompyuter yoki SI serversiz mustaqil ravishda suratga olish va flash xotiraga saqlash misollari.
 
 .. important::
     **Kamerani qo'llab-quvvatlovchi proshivka zarur**:
@@ -538,7 +538,7 @@ ESP32-S3 WROOM CAM kabi kamerali platalarda kompyuter yoki AI serversiz mustaqil
 Suratga olish va saqlash (``vision.save_photo`` / ``vision.capture``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``vision.save_photo()`` funksiyasi yangi (``camera.Camera``) va eski (``camera.init``) proshivkalarni avtomatik aniqlab, bir qator kod bilan JPEG surat oladi va plata xotirasiga saqlaydi. Telegram yoki bulutli AI uchun xom JPEG baytlari kerak bo'lganda yoki fon oqimi (``start_wifi_stream()``) davomida oxirgi kadrni xavfsiz olish uchun ``vision.capture()`` dan foydalaning. Ishni tugatgach ``vision.close()`` orqali kamera resurslarini xavfsiz bo'shating.
+``vision.save_photo()`` funksiyasi yangi (``camera.Camera``) va eski (``camera.init``) proshivkalarni avtomatik aniqlab, bir qator kod bilan JPEG surat oladi va plata xotirasiga saqlaydi. Telegram yoki bulutli SI uchun xom JPEG baytlari kerak bo'lganda yoki fon oqimi (``start_wifi_stream()``) davomida oxirgi kadrni xavfsiz olish uchun ``vision.capture()`` dan foydalaning. Ishni tugatgach ``vision.close()`` orqali kamera resurslarini xavfsiz bo'shating.
 
 .. code-block:: python
 
@@ -548,14 +548,14 @@ Suratga olish va saqlash (``vision.save_photo`` / ``vision.capture``)
     saved = vision.save_photo("snapshot.jpg", framesize="QVGA", quality=80)
     print("Saqlandi:", saved)
 
-    # 2. Xom JPEG baytlarini to'g'ridan-to'g'ri olish (tarmoq/bulutli AI uchun)
+    # 2. Xom JPEG baytlarini to'g'ridan-to'g'ri olish (tarmoq/bulutli SI uchun)
     jpg_bytes = vision.capture(framesize="QVGA", quality=70)
     print("Rasm hajmi:", len(jpg_bytes), "bayt")
 
     # Ishlatib bo'lgach kamerani yopish
     vision.close()
 
-Taymlaps va AI o'qitish uchun rasm to'plash
+Taymlaps va SI o'qitish uchun rasm to'plash
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Ma'lum vaqt oralig'ida bir nechta suratlarni avtomatik saqlab, taymlaps yaratish yoki Edge Impulse kabi TinyML modellari uchun rasm to'plamini yig'ish mumkin.
@@ -576,11 +576,11 @@ Ma'lum vaqt oralig'ida bir nechta suratlarni avtomatik saqlab, taymlaps yaratish
     vision.close()
 
 
-AI vizualizatsiyasi (AI vision)
+SI vizualizatsiyasi (SI vision)
 -------------------------------
 
-ESP32-S3 kamerasini kompyuter ko'magidagi AI (MediaPipe, YOLOv8) va mustaqil qurilmadagi TinyML modellari bilan birlashtirish misollari. (Yuqoridagi **Kamera (Camera)** bo'limida ko'rsatilgan kamera proshivkasi o'rnatilgan bo'lishi kerak.)
-PC ko'magidagi AI (MediaPipe bilan — Faqat Mu editori)
+ESP32-S3 kamerasini kompyuter ko'magidagi SI (MediaPipe, YOLOv8) va mustaqil qurilmadagi TinyML modellari bilan birlashtirish misollari. (Yuqoridagi **Kamera (Camera)** bo'limida ko'rsatilgan kamera proshivkasi o'rnatilgan bo'lishi kerak.)
+PC ko'magidagi SI (MediaPipe bilan — Faqat Mu editori)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. note::
@@ -648,7 +648,7 @@ Biroq, ESP32 va kompyuter o'rtasida **Wi-Fi** orqali vazifalarni taqsimlash orqa
    .. literalinclude:: examples/vision_yolo_car_esp32.py
       :start-at: from espzero import
 
-3. **2-bosqich: Kompyuter AI Avtonom Boshqaruvchisini ishga tushirish (Mu [Python 3 rejimi] yoki standart Python)**:
+3. **2-bosqich: Kompyuter SI Avtonom Boshqaruvchisini ishga tushirish (Mu [Python 3 rejimi] yoki standart Python)**:
    Mu editorida **Python 3 rejimi**\ da ishga tushiring, yoki VS Code / terminalda ``yolo_drive.py`` fayliga saqlab ``python yolo_drive.py`` buyrug'i bilan bajaring (avval ``STREAM_URL`` va ``CMD_URL`` ga ESP32 IP manzilini kiriting).
    Kompyuteringizda real vaqtda aniqlangan obyektlar ramka bilan ko'rsatilgan video oyna ochiladi va robot mashina avtonom harakatni boshlaydi.
 
@@ -675,12 +675,12 @@ Biroq, ESP32 va kompyuter o'rtasida **Wi-Fi** orqali vazifalarni taqsimlash orqa
           # 2. Hotspot tarmog'ida video uzatishni boshlash (http://192.168.4.1:8080/)
           vision.start_wifi_stream(port=8080)
 
-      Noutbuk yoki telefoningizdan ``ESP32-CAM-ROBOT`` Wi-Fi tarmog'iga ulaning va brauzer yoki kompyuter dasturida ``http://192.168.4.1:8080/`` manziliga kirib, istalgan joyda simsiz video va AI boshqaruvidan foydalaning.
+      Noutbuk yoki telefoningizdan ``ESP32-CAM-ROBOT`` Wi-Fi tarmog'iga ulaning va brauzer yoki kompyuter dasturida ``http://192.168.4.1:8080/`` manziliga kirib, istalgan joyda simsiz video va SI boshqaruvidan foydalaning.
 
-Qurilmadagi AI (On-Device TFLite)
+Qurilmadagi SI (On-Device TFLite)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Mahalliy AI xulosalarini chiqarish uchun bevosita ESP32 fayl tizimidan ``.tflite`` model faylini yuklaydi. U har qanday kompyuterga ulanmasdan ham mustaqil ishlashi mumkin.
+Mahalliy SI xulosalarini chiqarish uchun bevosita ESP32 fayl tizimidan ``.tflite`` model faylini yuklaydi. U har qanday kompyuterga ulanmasdan ham mustaqil ishlashi mumkin.
 
 .. note::
     ESP32 va mikrokontrollerlar uchun mo'ljallangan ixcham ``.tflite`` model fayllarini Kaggle Models (https://www.kaggle.com/models?framework=liteRT), Hugging Face LiteRT Community (https://huggingface.co/litert-community) yoki rasmiy TensorFlow Lite Micro repozitoriysidan (https://github.com/tensorflow/tflite-micro) to'g'ridan-to'g'ri yuklab olishingiz mumkin.
@@ -703,7 +703,7 @@ Mahalliy AI xulosalarini chiqarish uchun bevosita ESP32 fayl tizimidan ``.tflite
         sleep(0.5)
 
 
-AI ovoz (AI voice)
+SI ovoz (SI voice)
 ------------------
 
 ESP32 platasiga alohida I2S mikrofon qo'shmasdan ham, **kompyuter yoki noutbukning yuqori sifatli ichki mikrofonidan** foydalanib Wi-Fi orqali ESP32 avtomobil va robotini ovoz bilan boshqarish mumkin.
@@ -773,11 +773,11 @@ Kompyuterda (Python 3 rejimida) Whisper, SpeechRecognition yoki Edge Impulse mod
       ▲
       │  (Wi-Fi tarmog'i: Real vaqtda audio strim va buyruqlar almashinuvi)
       ▼
-    [ Kompyuter Mu editori - Python 3 Rejimi ] (Ovozli AI Aqli)
+    [ Kompyuter Mu editori - Python 3 Rejimi ] (Ovozli SI Aqli)
       - http://<ESP32_IP>:8081/ manzilidan audio o'qib ovozli buyruqlarni taniydi
       - Aniqlangan buyruqlarni http://<ESP32_IP>:8081/ai?action=GO ga yuboradi
 
-1. **ESP32-S3 Ovozli AI robot kodini yuklash (Mu [ESP32 Rejimi])**:
+1. **ESP32-S3 Ovozli SI robot kodini yuklash (Mu [ESP32 Rejimi])**:
 
    .. literalinclude:: examples/audio_wifi_ai_robot_esp32.py
       :start-at: from espzero import
@@ -818,7 +818,7 @@ Kompyutersiz, to'g'ridan-to'g'ri ESP32-S3 ning o'zida kalit so'zlarni tanish (KW
 Murakkab misollar (Combined Examples)
 -------------------------------------
 
-Bir nechta sensorlar, aktuatorlar va AI funksiyalarini birlashtirgan amaliy loyihalar. Oddiydan murakkabga qarab tartiblangan.
+Bir nechta sensorlar, aktuatorlar va SI funksiyalarini birlashtirgan amaliy loyihalar. Oddiydan murakkabga qarab tartiblangan.
 
 Tugma bilan chiroqni boshqarish (Button-Controlled Light)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -902,7 +902,7 @@ Old ultratovush sensori va 2WD robot shassisini birlashtirib, 20 sm masofada to'
 .. literalinclude:: examples/obstacle_avoiding_rover.py
    :start-at: from espzero import
 
-Multimodal AI hamroh robot (Vision AI + Voice AI)
+Multimodal SI hamroh robot (Vision SI + Voice SI)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ESP32-S3 ning kamera videosi (``8080``-port) va I2S mikrofoni audiosini (``8081``-port) bir vaqtning o'zida kompyuterga simsiz uzatadi. Kompyuterda tasvir va ovoz parallel tahlil qilinib, OLED robot yuz ifodalari (``look_at`` / ``show_face``) va RGB LED simsiz boshqariladi.
@@ -912,7 +912,7 @@ ESP32-S3 ning kamera videosi (``8080``-port) va I2S mikrofoni audiosini (``8081`
    .. literalinclude:: examples/multimodal_companion_robot_esp32.py
       :start-at: from espzero import
 
-2. **Kompyuter Multimodal AI boshqaruvchisini ishga tushirish (Mu [Python 3 Rejimi])**:
+2. **Kompyuter Multimodal SI boshqaruvchisini ishga tushirish (Mu [Python 3 Rejimi])**:
 
    .. literalinclude:: examples/multimodal_companion_robot_pc.py
       :start-at: import threading
