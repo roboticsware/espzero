@@ -3,6 +3,12 @@ O'zgarishlar tarixi
 
 .. currentmodule:: espzero
 
+0.1.2 - 2026-12-03
+------------------
++ ``audio.py`` va ``vision.py`` Wi-Fi HTTP oqim serverlari bloklanmaydigan (non-blocking) ko'p mijozli (multi-client) translyatsiya arxitekturasiga yangilandi:
+  - ``audio.start_wifi_stream()`` (``8081`` port) va ``vision.start_wifi_stream()`` (``8080`` port) bir vaqtning o'zida 3 tagacha oqim mijoziga (masalan, talabaning Python 3 AI skripti hamda Mu Editor jonli to'lqin shakli/video monitoriga) uzilishsiz xizmat ko'rsatadi
+  - Faol oqim paytida ham ``/ai?action=...`` va ``/ai?x=...&y=...&det=...`` AI qayta aloqa so'rovlari kutishsiz va taym-autsiz parallel qabul qilinadi
+
 0.1.1 - 2026-11-28
 ------------------
 + ``WiFi`` sinfiga (``_wifi.py``) mustaqil kirish nuqtasi (AP hotspot) va yengil HTTP veb-server yordamchilari qo'shildi:

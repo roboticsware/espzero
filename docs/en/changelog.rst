@@ -3,6 +3,12 @@ Change log
 
 .. currentmodule:: espzero
 
+0.1.2 - 2026-12-03
+------------------
++ Upgraded ``audio.py`` and ``vision.py`` Wi-Fi HTTP streaming servers to a non-blocking multi-client broadcast architecture:
+  - ``audio.start_wifi_stream()`` (port ``8081``) and ``vision.start_wifi_stream()`` (port ``8080``) now concurrently serve up to 3 streaming clients (e.g. a student's Python 3 AI script alongside Mu Editor's live waveform/video monitor)
+  - Incoming ``/ai?action=...`` and ``/ai?x=...&y=...&det=...`` AI feedback requests are now handled concurrently without blocking or timing out during active streaming
+
 0.1.1 - 2026-11-28
 ------------------
 + Added Access Point (hotspot) and lightweight HTTP web server helpers to ``WiFi`` (``_wifi.py``):
