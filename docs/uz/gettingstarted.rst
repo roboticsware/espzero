@@ -3,6 +3,12 @@ Ishni boshlash
 
 Ushbu qo'llanma ``espzero`` kutubxonasini yangi boshlovchilar uchun qulay **Mu Editor** hamda ishlab chiquvchilar uchun buyruqlar satri vositalari (**mpremote / pip**) yordamida ESP32 ga o'rnatish yo'llarini tushuntiradi.
 
+.. tip::
+    ``espzero`` kutubxonasi yordamida bosqichma-bosqich o'rganish uchun bepul o'quv qo'llanmalari ham mavjud:
+
+    - O'zbekcha qo'llanma: `Python asosidagi ESP platasi <https://roboticsware.gitbook.io/python-esp>`_
+
+
 Mu yordamida o'rnatish (GUI)
 ----------------------------
 
